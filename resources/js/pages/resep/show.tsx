@@ -74,14 +74,14 @@ export default function Show({ resep }: ShowProps) {
 
             <div className="py-6 px-4 sm:px-0 max-w-4xl mx-auto">
                 <div className="mb-6">
-                    <Link href="/resep" className="text-blue-600 dark:text-blue-400 font-medium hover:underline inline-flex items-center gap-1">
+                    <Link href="/resep" className="text-terracotta font-medium hover:underline inline-flex items-center gap-1">
                         &larr; Kembali ke Daftar Resep
                     </Link>
                 </div>
 
                 {/* Main Recipe Card */}
-                <div className="lg-regular rounded-3xl overflow-hidden mb-8">
-                    <div className="h-64 sm:h-96 w-full overflow-hidden bg-gray-200">
+                <div className="bg-white rounded-[32px] overflow-hidden mb-8 shadow-sm border border-gray-100">
+                    <div className="h-96 w-full overflow-hidden bg-gray-200">
                         <img
                             src={`/storage/${resep.foto_resep}`}
                             alt={resep.judul_resep}
@@ -89,33 +89,33 @@ export default function Show({ resep }: ShowProps) {
                         />
                     </div>
 
-                    <div className="p-6 sm:p-8">
-                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+                    <div className="p-8 sm:p-12">
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
                             <div>
                                 {resep.kategori && (
-                                    <span className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 px-3 py-1 rounded-full font-semibold inline-block mb-3">
+                                    <span className="text-xs bg-olive/10 text-olive px-4 py-1.5 rounded-full font-bold inline-block mb-4">
                                         {resep.kategori.nama_kategori}
                                     </span>
                                 )}
-                                <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">
+                                <h1 className="text-4xl font-serif text-gray-900 mb-3">
                                     {resep.judul_resep}
                                 </h1>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">
-                                    Dibuat oleh: <span className="font-semibold text-gray-900 dark:text-gray-200">{resep.pengguna?.name || 'Anonim'}</span>
+                                <p className="text-sm text-gray-500">
+                                    Dibuat oleh: <span className="font-semibold text-gray-900">{resep.pengguna?.name || 'Anonim'}</span>
                                 </p>
                             </div>
 
                             {auth?.user?.id === resep.pengguna_id && (
                                 <div className="flex gap-2">
                                     <Link href={`/resep/${resep.id}/edit`}>
-                                        <Button variant="secondary" size="sm">
+                                        <Button variant="secondary" size="md">
                                             Edit
                                         </Button>
                                     </Link>
                                     <Button
                                         variant="outline"
-                                        size="sm"
-                                        className="text-red-600 border-red-200 hover:bg-red-50"
+                                        size="md"
+                                        className="text-red-600 hover:bg-red-50 border-none"
                                         onClick={handleDelete}
                                     >
                                         Hapus
@@ -125,57 +125,57 @@ export default function Show({ resep }: ShowProps) {
                         </div>
 
                         {/* Meta info */}
-                        <div className="flex flex-wrap gap-6 py-4 px-5 bg-gray-50 dark:bg-gray-900/50 rounded-xl mb-8 border border-gray-100 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300">
-                            <div className="flex items-center gap-2">
-                                <span className="text-lg">⏱</span>
+                        <div className="flex flex-wrap gap-6 py-6 px-8 bg-cream rounded-3xl mb-10 border border-orange-100/50 text-sm">
+                            <div className="flex items-center gap-3">
+                                <span className="text-2xl">⏱</span>
                                 <div>
-                                    <span className="block text-xs text-gray-500">Waktu Memasak</span>
-                                    <span className="font-bold">{resep.waktu_memasak}</span>
+                                    <span className="block text-[10px] text-gray-500 uppercase font-bold tracking-wider">Waktu</span>
+                                    <span className="font-bold text-gray-900">{resep.waktu_memasak}</span>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <span className="text-lg">🍽</span>
+                            <div className="flex items-center gap-3">
+                                <span className="text-2xl">🍽</span>
                                 <div>
-                                    <span className="block text-xs text-gray-500">Porsi</span>
-                                    <span className="font-bold">{resep.jumlah_porsi} Orang</span>
+                                    <span className="block text-[10px] text-gray-500 uppercase font-bold tracking-wider">Porsi</span>
+                                    <span className="font-bold text-gray-900">{resep.jumlah_porsi} Orang</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Deskripsi */}
-                        <div className="mb-8">
-                            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Tentang Resep Ini</h2>
-                            <p className="text-gray-700 dark:text-gray-300 whitespace-pre-line leading-relaxed">
+                        <div className="mb-10">
+                            <h2 className="text-2xl font-serif text-gray-900 mb-4">Tentang Resep Ini</h2>
+                            <p className="text-gray-600 leading-relaxed">
                                 {resep.deskripsi}
                             </p>
                         </div>
 
                         {/* Bahan & Langkah */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-100 dark:border-gray-700">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-10 border-t border-gray-100">
                             <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Bahan-bahan</h2>
-                                <ul className="space-y-2.5">
+                                <h2 className="text-2xl font-serif text-gray-900 mb-6">Bahan-bahan</h2>
+                                <ul className="space-y-3">
                                     {resep.bahan.map((bahan) => (
                                         <li
                                             key={bahan.id}
-                                            className="flex justify-between items-center bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg border border-gray-100 dark:border-gray-700 text-sm"
+                                            className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl text-sm"
                                         >
-                                            <span className="font-medium text-gray-800 dark:text-gray-200">{bahan.nama_bahan}</span>
-                                            <span className="font-semibold text-blue-600 dark:text-blue-400">{bahan.pivot.takaran_bahan}</span>
+                                            <span className="font-medium text-gray-800">{bahan.nama_bahan}</span>
+                                            <span className="font-bold text-terracotta">{bahan.pivot.takaran_bahan}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
                             <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Langkah-langkah</h2>
-                                <ol className="space-y-4">
+                                <h2 className="text-2xl font-serif text-gray-900 mb-6">Langkah-langkah</h2>
+                                <ol className="space-y-6">
                                     {resep.langkah_resep.map((langkah) => (
                                         <li key={langkah.id} className="flex gap-4">
-                                            <span className="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold shadow-sm">
+                                            <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-terracotta text-white text-xs font-bold shadow-sm">
                                                 {langkah.nomor_langkah}
                                             </span>
-                                            <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mt-0.5">
+                                            <p className="text-gray-600 text-sm leading-relaxed mt-1">
                                                 {langkah.deskripsi_langkah}
                                             </p>
                                         </li>
@@ -187,30 +187,30 @@ export default function Show({ resep }: ShowProps) {
                 </div>
 
                 {/* Komentar Section */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100 dark:border-gray-700">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
-                        Komentar & Ulasan ({resep.komentar.length})
+                <div className="bg-white rounded-[32px] shadow-sm p-8 sm:p-12 border border-gray-100">
+                    <h2 className="text-2xl font-serif text-gray-900 mb-8">
+                        Komentar ({resep.komentar.length})
                     </h2>
 
                     {auth?.user ? (
-                        <form onSubmit={submitKomentar} className="mb-8">
+                        <form onSubmit={submitKomentar} className="mb-10">
                             <textarea
                                 value={data.komentar}
                                 onChange={(e) => setData('komentar', e.target.value)}
                                 placeholder="Bagikan pendapat atau pertanyaan Anda mengenai resep ini..."
-                                className="block w-full rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none mb-3"
+                                className="block w-full rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm focus:ring-2 focus:ring-terracotta/20 focus:border-terracotta outline-none mb-4"
                                 rows={3}
                                 required
                             />
                             {errors.komentar && <div className="text-red-500 text-xs mb-2">{errors.komentar}</div>}
-                            <Button type="submit" disabled={processing}>
+                            <Button type="submit" disabled={processing} className="rounded-full px-8 py-6">
                                 {processing ? 'Mengirim...' : 'Kirim Komentar'}
                             </Button>
                         </form>
                     ) : (
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl mb-8 text-sm text-gray-700 dark:text-gray-300">
+                        <div className="bg-cream p-6 rounded-2xl mb-10 text-sm text-gray-700">
                             Silakan{' '}
-                            <Link href="/login" className="text-blue-600 dark:text-blue-400 font-semibold underline">
+                            <Link href="/login" className="text-terracotta font-semibold underline">
                                 masuk
                             </Link>{' '}
                             untuk menulis komentar.

@@ -17,33 +17,33 @@ export default function Layout({ children }: { children: ReactNode }) {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-            <nav className="lg-regular sticky top-0 z-30 border-b border-white/10">
+        <div className="min-h-screen bg-cream text-gray-800 font-sans">
+            <nav className="bg-ivory/80 backdrop-blur-md sticky top-0 z-30 border-b border-orange-100/50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between h-16">
-                        <div className="flex items-center gap-8">
+                    <div className="flex justify-between h-20">
+                        <div className="flex items-center gap-10">
                             <Link
                                 href="/"
-                                className="flex-shrink-0 flex items-center font-bold text-xl text-gray-800 dark:text-white"
+                                className="flex-shrink-0 flex items-center font-serif font-bold text-2xl text-terracotta tracking-tight"
                             >
-                                Resep Masakan
+                                🍳 DapurRasa
                             </Link>
-                            <div className="hidden md:flex items-center gap-6">
+                            <div className="hidden md:flex items-center gap-8">
                                 <Link
                                     href="/"
-                                    className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                                    className="text-sm font-medium text-gray-700 hover:text-terracotta transition"
                                 >
                                     Beranda
                                 </Link>
                                 <Link
                                     href="/resep"
-                                    className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                                    className="text-sm font-medium text-gray-700 hover:text-terracotta transition"
                                 >
                                     Resep
                                 </Link>
                                 <Link
                                     href="/kategori"
-                                    className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                                    className="text-sm font-medium text-gray-700 hover:text-terracotta transition"
                                 >
                                     Kategori
                                 </Link>
@@ -55,20 +55,20 @@ export default function Layout({ children }: { children: ReactNode }) {
                                 <>
                                     <Link
                                         href="/resep/create"
-                                        className="text-sm font-medium bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                        className="text-sm font-semibold bg-terracotta text-white px-5 py-2.5 rounded-full hover:bg-terracotta/90 transition shadow-sm"
                                     >
                                         + Tambah Resep
                                     </Link>
                                     <Link
                                         href="/profile"
-                                        className="text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white"
+                                        className="text-sm font-medium text-gray-700 hover:text-terracotta px-3 py-2"
                                     >
                                         {auth.user.nama_pengguna}
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={handleLogout}
-                                        className="text-sm font-medium text-red-600 hover:text-red-700 dark:text-red-400"
+                                        className="text-sm font-medium text-red-700 hover:text-red-800"
                                     >
                                         Keluar
                                     </button>
@@ -77,13 +77,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                                 <>
                                     <Link
                                         href="/login"
-                                        className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                                        className="text-sm font-medium text-gray-700 hover:text-terracotta px-3 py-2"
                                     >
                                         Masuk
                                     </Link>
                                     <Link
                                         href="/register"
-                                        className="text-sm font-medium bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                        className="text-sm font-semibold bg-terracotta text-white px-6 py-2.5 rounded-full hover:bg-terracotta/90 transition shadow-sm"
                                     >
                                         Daftar
                                     </Link>
@@ -96,7 +96,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                             <button
                                 type="button"
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                className="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
+                                className="inline-flex items-center justify-center p-2 rounded-xl text-gray-700 hover:bg-orange-100/50 transition"
                                 aria-label="Toggle menu"
                             >
                                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -113,39 +113,39 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Mobile menu */}
                 {mobileMenuOpen && (
-                    <div className="md:hidden lg-regular px-4 py-4 space-y-2 border-t border-white/10 shadow-lg">
-                        <Link href="/" className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+                    <div className="md:hidden bg-ivory px-6 py-6 space-y-3 border-b border-orange-100 shadow-xl rounded-b-[24px]">
+                        <Link href="/" className="block py-2 text-base font-medium text-gray-800">
                             Beranda
                         </Link>
-                        <Link href="/resep" className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+                        <Link href="/resep" className="block py-2 text-base font-medium text-gray-800">
                             Resep
                         </Link>
-                        <Link href="/kategori" className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+                        <Link href="/kategori" className="block py-2 text-base font-medium text-gray-800">
                             Kategori
                         </Link>
-                        <div className="pt-2 border-t border-gray-100 dark:border-gray-700 space-y-2">
+                        <div className="pt-4 border-t border-orange-100 space-y-3">
                             {auth?.user ? (
                                 <>
-                                    <Link href="/resep/create" className="block py-2 text-sm font-medium text-blue-600 dark:text-blue-400">
+                                    <Link href="/resep/create" className="block py-2 text-base font-semibold text-terracotta">
                                         + Tambah Resep
                                     </Link>
-                                    <Link href="/profile" className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+                                    <Link href="/profile" className="block py-2 text-base font-medium text-gray-800">
                                         Profil ({auth.user.nama_pengguna})
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={handleLogout}
-                                        className="block w-full text-left py-2 text-sm font-medium text-red-600 dark:text-red-400"
+                                        className="block w-full text-left py-2 text-base font-medium text-red-600"
                                     >
                                         Keluar
                                     </button>
                                 </>
                             ) : (
                                 <>
-                                    <Link href="/login" className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+                                    <Link href="/login" className="block py-2 text-base font-medium text-gray-800">
                                         Masuk
                                     </Link>
-                                    <Link href="/register" className="block py-2 text-sm font-medium text-blue-600 dark:text-blue-400">
+                                    <Link href="/register" className="block text-center py-3 bg-terracotta text-white rounded-full font-semibold">
                                         Daftar
                                     </Link>
                                 </>
@@ -154,7 +154,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     </div>
                 )}
             </nav>
-            <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+            <main className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
                 {children}
             </main>
         </div>
