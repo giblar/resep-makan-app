@@ -8,6 +8,16 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    /* Custom Colors */
+    --color-cream: #FAF6F0;
+    --color-ivory: #FFFCF8;
+    --color-terracotta: #C75B39;
+    --color-turmeric: #E8892B;
+    --color-olive: #7A9B5E;
+    --color-mustard: #E3B23C;
+    --color-chili: #B83A2E;
+    --color-cinnamon: #8B5E3C;
 }
 
 .lg-regular {

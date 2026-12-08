@@ -32,7 +32,7 @@ export default function Show({ kategori, reseps }: ShowProps) {
 
             <div className="py-6 px-4 sm:px-0">
                 <div className="mb-8">
-                    <Link href="/kategori" className="text-blue-600 hover:text-blue-800 text-sm font-medium mb-2 inline-block">
+                    <Link href="/kategori" className="text-terracotta hover:text-terracotta/80 text-sm font-medium mb-2 inline-block">
                         &larr; Kembali ke Daftar Kategori
                     </Link>
                     <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white">{kategori.nama_kategori}</h1>

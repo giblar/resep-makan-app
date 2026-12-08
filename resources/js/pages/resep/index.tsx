@@ -48,38 +48,42 @@ export default function Index({ reseps, filters }: IndexProps) {
         <Layout>
             <Head title="Daftar Resep - Aplikasi Resep Masakan" />
 
-            <div className="py-6 px-4 sm:px-0">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div className="py-8 px-4 sm:px-0">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                     <div>
-                        <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white">Daftar Resep Masakan</h1>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
-                            Cari dan temukan inspirasi memasak setiap hari
+                        <h1 className="text-4xl font-serif text-gray-900 mb-2">Koleksi Resep</h1>
+                        <p className="text-gray-600 max-w-md">
+                            Temukan inspirasi memasak dari berbagai resep pilihan komunitas kami.
                         </p>
                     </div>
                     <Link href="/resep/create">
-                        <Button className="w-full sm:w-auto">
-                            + Tambah Resep
+                        <Button className="bg-terracotta hover:bg-terracotta/90 text-white px-8 rounded-full shadow-md">
+                            + Bagikan Resep
                         </Button>
                     </Link>
                 </div>
 
                 {/* Filter Search */}
-                <div className="lg-regular p-4 rounded-2xl mb-8">
-                    <form onSubmit={handleSearch} className="flex gap-2">
-                        <Input
-                            type="text"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari resep berdasarkan judul..."
-                            className="max-w-md"
-                        />
-                        <Button type="submit" variant="secondary">
+                <div className="bg-ivory p-6 rounded-[32px] mb-12 border border-orange-100/50 shadow-sm">
+                    <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+                        <div className="relative flex-1">
+                            <Input
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Cari resep favoritmu..."
+                                className="pl-10 pr-4 py-6 rounded-full border-orange-100 focus:ring-terracotta focus:border-terracotta bg-white"
+                            />
+                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">🔍</span>
+                        </div>
+                        <Button type="submit" className="bg-turmeric hover:bg-turmeric/90 text-white px-8 py-6 rounded-full font-bold">
                             Cari
                         </Button>
                         {filters.search && (
                             <Button
                                 type="button"
-                                variant="outline"
+                                variant="ghost"
+                                className="text-gray-500 hover:text-terracotta"
                                 onClick={() => {
                                     setSearch('');
                                     router.get(index.url());
@@ -93,52 +97,54 @@ export default function Index({ reseps, filters }: IndexProps) {
 
                 {/* Daftar Resep Grid */}
                 {reseps.data.length === 0 ? (
-                    <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-100 dark:border-gray-700">
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">Tidak ada resep ditemukan</h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">
-                            Coba sesuaikan kata kunci pencarian Anda.
+                    <div className="text-center py-24 bg-white rounded-[40px] border-2 border-dashed border-gray-100">
+                        <div className="text-6xl mb-4">🥘</div>
+                        <h3 className="text-xl font-serif text-gray-800 mb-2">Tidak ada resep ditemukan</h3>
+                        <p className="text-gray-500 max-w-sm mx-auto">
+                            Mungkin coba kata kunci lain atau bagikan resep versi Anda sendiri?
                         </p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {reseps.data.map((resep) => (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        {reseps.data.map((resep, idx) => (
                             <div
                                 key={resep.id}
-                                className="lg-regular rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition duration-200"
+                                className="group bg-white rounded-[32px] overflow-hidden flex flex-col border border-gray-50 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+                                style={{ borderRadius: idx % 3 === 0 ? '32px 64px 32px 32px' : idx % 3 === 1 ? '32px 32px 64px 32px' : '64px 32px 32px 32px' }}
                             >
-                                <div>
-                                    <div className="h-48 overflow-hidden bg-gray-200">
-                                        <img
-                                            src={`/storage/${resep.foto_resep}`}
-                                            alt={resep.judul_resep}
-                                            className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                                        />
-                                    </div>
-                                    <div className="p-4">
-                                        {resep.kategori && (
-                                            <span className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 px-2.5 py-0.5 rounded-full font-medium inline-block mb-2">
+                                <div className="h-64 overflow-hidden relative">
+                                    <img
+                                        src={`/storage/${resep.foto_resep}`}
+                                        alt={resep.judul_resep}
+                                        className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                                    />
+                                    {resep.kategori && (
+                                        <div className="absolute top-4 left-4">
+                                            <span className="bg-white/90 backdrop-blur-sm text-terracotta px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
                                                 {resep.kategori.nama_kategori}
                                             </span>
-                                        )}
-                                        <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-1 line-clamp-1">
-                                            {resep.judul_resep}
-                                        </h3>
-                                        <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-2 mb-4">
-                                            {resep.deskripsi}
-                                        </p>
-                                    </div>
+                                        </div>
+                                    )}
                                 </div>
-
-                                <div className="p-4 pt-0">
-                                    <div className="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-4 pt-3 border-t border-gray-100 dark:border-gray-700">
-                                        <span>⏱ {resep.waktu_memasak}</span>
-                                        <span>🍽 {resep.jumlah_porsi} Porsi</span>
+                                <div className="p-6 flex-1 flex flex-col">
+                                    <h3 className="font-serif text-2xl text-gray-900 mb-3 group-hover:text-terracotta transition-colors">
+                                        {resep.judul_resep}
+                                    </h3>
+                                    <p className="text-gray-600 text-sm mb-6 line-clamp-2 leading-relaxed">
+                                        {resep.deskripsi}
+                                    </p>
+                                    
+                                    <div className="mt-auto">
+                                        <div className="flex items-center gap-4 text-xs text-gray-500 mb-6 py-4 border-y border-gray-50">
+                                            <span className="flex items-center gap-1">⏱ {resep.waktu_memasak}</span>
+                                            <span className="flex items-center gap-1">🍽 {resep.jumlah_porsi} Porsi</span>
+                                        </div>
+                                        <Link href={show.url(resep.id)} className="block">
+                                            <Button className="w-full bg-ivory text-terracotta hover:bg-terracotta hover:text-white border-none rounded-2xl py-6 font-bold transition-all duration-300">
+                                                Lihat Detail
+                                            </Button>
+                                        </Link>
                                     </div>
-                                    <Link href={show.url(resep.id)}>
-                                        <Button variant="outline" className="w-full text-blue-600 border-blue-200 hover:bg-blue-50">
-                                            Lihat Detail
-                                        </Button>
-                                    </Link>
                                 </div>
                             </div>
                         ))}
@@ -147,24 +153,24 @@ export default function Index({ reseps, filters }: IndexProps) {
 
                 {/* Pagination */}
                 {reseps.links.length > 3 && (
-                    <div className="flex justify-center items-center gap-1 mt-10">
+                    <div className="flex justify-center items-center gap-3 mt-16">
                         {reseps.links.map((link, key) => (
                             link.url ? (
                                 <Link
                                     key={key}
                                     href={link.url}
-                                    className={`px-3.5 py-2 rounded-md text-sm font-medium transition ${
+                                    className={`w-12 h-12 flex items-center justify-center rounded-full text-sm font-bold transition-all ${
                                         link.active
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+                                            ? 'bg-terracotta text-white shadow-lg'
+                                            : 'bg-white text-gray-600 hover:bg-orange-50 border border-gray-100'
                                     }`}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
+                                    dangerouslySetInnerHTML={{ __html: link.label.replace('Previous', '←').replace('Next', '→') }}
                                 />
                             ) : (
                                 <span
                                     key={key}
-                                    className="px-3.5 py-2 rounded-md text-sm font-medium text-gray-400 border border-gray-100 dark:border-gray-800"
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
+                                    className="w-12 h-12 flex items-center justify-center rounded-full text-sm font-bold text-gray-300 bg-gray-50/50"
+                                    dangerouslySetInnerHTML={{ __html: link.label.replace('Previous', '←').replace('Next', '→') }}
                                 />
                             )
                         ))}
